@@ -1,0 +1,88 @@
+enum IssueStatus {
+    TODO
+    IN_PROGRESS
+    IN_REVIEW
+    DONE
+}
+
+enum Priority {
+    LOW
+    MEDIUM
+    HIGH
+    URGENT
+}
+
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    avatarUrl: String
+    createdAt: String!
+}
+
+type Project {
+    id: ID!
+    key: String!
+    name: String!
+    description: String
+    createdAt: String!
+    issues: [Issue!]!
+}
+
+type Issue {
+    id: ID!
+    project: Project!
+    reporter: User!
+    assignee: User
+    title: String!
+    description: String
+    status: IssueStatus!
+    priority: Priority!
+    createdAt: String!
+    updatedAt: String!
+    comments: [Comment!]!
+}
+
+type Comment {
+    id: ID!
+    issue: Issue!
+    author: User!
+    body: String!
+    createdAt: String!
+}
+
+input IssueFilterInput {
+    projectId: ID
+    status: IssueStatus
+    priority: Priority
+    assigneeId: ID
+}
+
+input CreateIssueInput {
+    projectId: ID!
+    reporterId: ID!
+    assigneeId: ID
+    title: String!
+    description: String
+    priority: Priority = MEDIUM
+}
+
+input AddCommentInput {
+    issueId: ID!
+    authorId: ID!
+    body: String!
+}
+
+type Query {
+    projects: [Project!]!
+    project(id: ID!): Project
+    issue(id: ID!): Issue
+    issues(filter: IssueFilterInput): [Issue!]!
+}
+
+type Mutation {
+    createIssue(input: CreateIssueInput!): Issue!
+    updateIssueStatus(id: ID!, status: IssueStatus!): Issue!
+    assignIssue(issueId: ID!, assigneeId: ID): Issue!
+    addComment(input: AddCommentInput!): Comment!
+}
